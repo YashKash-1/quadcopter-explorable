@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>How Quadcopters Fly</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+
+<h1>How does a Drone flying mechanism work?</h1>
+<h3>First thing first, Why I made this?</h3>
+<p>Because since childhood I saw drones in movies and they fascinated me too much and always wanted
+    one, but my parents didn't get me one. So now I want to make my own drone that I can program and
+    make work the way I want!!
+</p>
+<p>Now let's move on to what you all here for and opened this page :
+    <strong>how a drone's flying mechanism works</strong>, the components I am going to use to build it,
+    and alternative components so you can choose what fits to your own choice.
+</p>
+
+<section class="box" id="sec1">
+    <h2 class="box-title">1. Hover & Weight (Hover to explore)</h2>
+    <div class="box-content">
+            <h3>If you add heavier battery or camera, what throttle does the drone need and when is it too heavy to lift off?</h3>
+            <ul class="points">
+                <li>
+            <strong><h4>The two opposing forces:</h4></strong>
+            <ul>
+                <li>Gravity pulls down: W=mg</li>
+                <li>4 Brushless DC motors spin propellers to push air down, creating upward Thrust.</li>
+            </ul>
+            </li>
+            <li>
+                <strong><h4>What real drones use:</h4></strong>
+                <ul>
+                    <li>TWR (Thrust to Weight Ratio): Stable payload drone needs >= 2:1; fast racing drone needs >= 4:1.</li>
+                    <li>Motor choice (Budget vs PRO): Starter A2212 1000 KV (slow 10" props) vs Pro 2207 1950-2400 KV (5" racing props); brushed coreless motors only work on tiny < 60g toys </li>
+                </ul>
+            </li>
+            <li>
+                <strong><h4>Try it yourself:</h4></strong>
+                <ul>
+                <li>Drag Throttle and Drone Mass until the green Thrust bar matches the verdict flip to Hover!</li>
+            </ul>
+            </li>
+            </ul>
+            <canvas id="hoverCanvas" width="700" height="300"></canvas>
+            <div class="controls">
+                <label>Throttle: <span id="throttleVal">41</span>%</label>
+                <input id="throttleSlider" type="range" min="0" max="100" step="0.5" value="41" />
+                <label>Drone Mass:<span id="massVal">500</span>g</label>
+                <input id="massSlider" type="range" min="300" max="1000" step="10" value="500" />
+            </div>
+            <div class="bar-row">
+                <span>Thrust:</span>
+                <div id="thrustBar" class="bar green"></div>
+            </div>
+            <div class="bar-row">
+                <span>Weight:</span>
+                <div id="weightBar" class="bar red"></div>
+            </div>
+            <h3 id="verdict">Move the slider to balance the forces!</h3>
+            <p id="hoverStatus"></p>
+        </div>
+        </section>
+
+        <section class="box" id="sec2">
+            <h2 class ="box-title">2. Spinning Props (CW vs CCW) &amp; RPM</h2>
+            <div class="box-content">
+                <h3>What happens if all propellers spin in the same direction?</h3>
+                <ul class="points">
+                    <li>
+                        <strong>The physics (Newton's 3rd Law ):</strong>
+                        <ul>
+                            <li>
+                                If spinning a propeller in same direction it pushes the drone's body to spin the opposite way.
+                                so the whole drone just spins out of control in the opposite direction as soon as it lifts off.
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>
+                            How drone fix it:
+                        </strong>
+                        <ul>
+                            <li>
+                                There's a very simple and effective solution for this and that is putting 2 prop in clockwise direction (diagonal pair) and other 2 in antiCW due to which 
+                                torque gets cancels out to 0 so the frame stays straight and speeding up one pair turns (yaws) the drone!!
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>
+                            Try it yourself:
+                        </strong>
+                        <ul>
+                            <li>
+                                Click the 4 motor buttons to stop the spinning quadcopter!
+                            </li>
+                        </ul>
+                    </li>
+                    </ul>
+                    <canvas id="torqueCanvas" width="360" height="220"></canvas>
+                    <div class="controls">
+                        <botton id="m0">FL:CW</botton>
+                        <button id="m1">
+                            FR:CW
+                        </button>
+                        <button id="m2">
+                            RL: CW
+                        </button>
+                        <button id="m3">
+                            RR: CW
+                        </button>
+                    </div>
+                    <h3 id="torqueVerdict">All 4 spin CW - Spinning out of Control! </h3>
+                    <h3>
+                        If you double motor RPM, does thrust just double?
+                    </h3>
+                    <ul class="points">
+                        <li>
+                            <strong>
+                                The surprise (RPM² rule):
+                            </strong>
+                            <ul>
+                                <li>
+                                    Thrust scales with RPM² (squared!), so 2x RPM gives 4x thrust (and 3x RPM gives 9x !).
+                                </li>
+                                <li>
+
+                                    <strong>
+                                        Propeller choices:
+                                    </strong>
+                                    <ul>
+
+                                    <li>
+                                        5x4.3x3 (3-blade high grip racing) vs 10x4.5x2 (2-blade efficient payload).
+                                    </li>
+                                </ul>
+                                </li>
+                                <li>
+                                    <strong>
+                                        Try it yourself:
+                                    </strong>
+                                    <ul>
+                                        <li>
+                                            Drag the motor speed slider to compare the linear guess bar against real RPM² thrust!
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        </ul>
+                        <div class="controls">
+                            <label>
+                                Motor Speed: <span id="rpmVal">1.0</span>x RPM</label>
+                                <input id="rpmSlider" type="range" min="1" max="3" step="0.1" value="1" />
+                        </div>
+                        <div class="bar-row">
+                            <span>
+                                Guess (x):
+                            </span>
+                            <div id="linearBar" class="bar red"></div>
+                            </div>
+                            <div class="bar-row">
+                                <span>
+                                    Real (x²):
+                                </span>
+                                <div id="realBar" class="bar green"></div>
+                            </div>
+                            <p id="rpmStatus"></p>
+                        </div>
+                    </section>
+                    <section class="box" id="sec3">
+                        <h2 class="box-title">
+                            3.Battery C-Rating &amp; PCB Resistor Safety</h2>
+                            <div class="box-content">
+                                <h3>
+                                    Why can't a normal 18650 battery power a 60A racing drone and why does plugging 14.8V into a 3.3V chip fry it?
+                                </h3>
+                                <ul class="points">
+                                    <li>
+                                        <strong>
+                                            Battery Math &amp; ESC Power:
+                                        </strong>
+                                        <ul>
+                                            <li>
+                                                1500 mAh 100C 4S LiPo= 150A (racing ready) vs normal 2000mAh 2C 18650 = 4A (fine for an RC Car way too weak for a racing quad!).
+                                            </li>
+                                            <li>
+                                                Never drain a LiPo below 3.3V.cell ; always solder a 1000µF low-ESR capacitor on the XT60 pads to absorb ESC voltage spikes (45-55A 4 in 1 BLHeLi_32 / AM32 vs cheap 30A single ESCs).
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                    <strong>
+                                        PCB Protection Values (V, mA, kΩ, µF):
+                                    </strong>
+                                <ul>
+                                <li>
+                                    5V Buck BEC(MP1584) drops 14.8V to 5V cleanly (an LDO at 1A would burn 9.8w of heat!), then a 3.3V  LDO feeds the noisy sensitive gyro/MCU.
+                                </li>
+                                <li>
+                                    Voltage Divider (10kΩ + 1kΩ) scales 25.2 V down to 2.29V (&lt; 3.3V safe for ADC!) while drawing only 2.3mA.
+                                </li>
+                                <li>
+                                    0.1µF decoupling caps, 4.7kΩ I2C pull ups and 220Ω LED resistors(~5-10mA).
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>
+                                Budget vs Pro Tip:
+                            </strong>
+                            <ul>
+                                <li>
+                                    Save on F405 FC & Analog/ESP32-CAM; spend on Carbon frame,  ELRS radio (RadioMaster Pocket), and a good LiPo charger + Smoke Stopper!
+                                </li>
+                                <li>
+                                    <strong>
+                                        Try it yourself:
+                                    </strong>
+                                    <ul>
+                                        <li>
+                                            Drag the battery, R1, and R2 sliders below to see when the chip stays safe vs fries!
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        </ul>
+                        <div class="controls">
+                            <label>Battery: <span id="vbatVal">16.8</span>V</label>
+                            <input id="vbatSlider" type="range" min="11.1" max="25.2" step="0.1" value="16.8" />
+                            <label>
+                                R1: <span id="r1Val">10</span>kΩ</label>
+                            <input id="r1Slider" type="range" min="1" max="20" step="1" value="10"/>
+                            <label>
+                                R2: <span id="r2Val">1</span>kΩ</label>
+                                <input id="r2Slider" type="range" min="1" max="10" step="1" value="1" />
+                        </div>
+                        <div class="bar-row">
+                            <span>
+                                Chip V:
+                            </span>
+                            <div id="vadcBar" class="bar green"></div>
+                        </div>
+                        <h3 id="pcbVerdict">
+                            Safe for 3.3V Flight Controller!
+                        </h3>
+                        <p id="pcbStatus"></p>
+                    </div>
+                    </section>
+                    <section class="box" id="sec4">
+                        <h2 class="box-title">
+                            4. PID Flight Controller &amp; Wind Challenge
+                        </h2>
+                        <div class="box-content">
+                            <h3>
+                                Why can't a human balance a drone manually and how does a PID loop fix tilt?
+                            </h3>
+                            <ul class="points">
+                                <li>
+                                    <strong>
+                                        The Drone's Brain &amp; Radio:
+                                    </strong>
+                                    <ul>
+                                        <li>
+                                            Brain & sensors: An STM32F405 / F722 flight controller + ICM-42688-P gyro (or cheaper MPU6050) runs a PID loop 4000+ times per second (way faster than a 16MHz Arduino UNO). Add barometer/ ultrasonic / GPS for altitude
+                                            & position hold, and ELRS 2.4GHz (less than 5ms lag, multi km range never HC-05 Bluetooth!).
+
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>
+                                        What P, I, and D DO:
+                                    </strong>
+                                    <ul>
+                                    <li>
+                                        P: Pushes harder the further off target (too high to rapid shaking).
+                                    </li>
+                                    <li>
+                                        I: Fixes steady drift like wind or off center battery (too high to slow wobble).
+                                    </li>
+                                    <li>
+                                        D: Brakes overshoot like a shock absorber (too high to hot motors)
+                                    </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>
+                                        Real World Safety Must Haves:
+                                    </strong>
+                                    <ul>
+                                        <li>
+                                            Always keep props OFF on the bench , use a Smoke Stopper on first plug in, soft mount the FC on rubber gummies, and set an ARM switch + Failsafe!
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>
+                                        Try it yourself:
+                                    </strong>
+                                    <ul>
+                                        <li>
+                                            Hit with Wind Gust! and tune Kp, Ki, Kd until the drone holds steady!
+                                        </li>
+                                    </ul>
+                                </li>
+                                </ul>
+                                <canvas id="pidCanvas" width="700" height="240"></canvas>
+                                <div class="controls">
+                                    <label>
+                                        Kp: <span id="kpVal">0.8</span>
+                                    </label>
+                                    <input id="kpSlider" type="range" min="0" max="2" step="0.8" value="0.4"/>
+                                    <label>
+                                        Ki: <span id="kdVal">0.05</span></label>
+                                    <input id="kiSlider" type="range" min="0" max="0.2" step="0.01" value="0.05"/>
+                                    <label>
+                                        Kd: <span id="kdVal">0.4</span>
+                                    </label>
+                                    <input id="kdSlider" type="range" min="0" max="1.5" step="0.1" value="0.4"/>
+                                    <button id="windBtn">
+                                        Hit with Wind Gust!
+                                    </button>
+                                </div>
+                                <h3 id="pidVerdict">
+                                    Click Wind Gust &amp; tune Kp, Ki, Kd!
+                                </h3>
+                        </div>
+
+                    </section>
+                    <script src="section1.js"></script>
+                    <script src="section2.js"></script>
+                    <script src="section3.js"></script>
+                    <script src="section4.js"></script>
+                    </body>
+                    </html>
