@@ -34,7 +34,7 @@
                 <strong><h4>What real drones use:</h4></strong>
                 <ul>
                     <li>TWR (Thrust to Weight Ratio): Stable payload drone needs >= 2:1; fast racing drone needs >= 4:1.</li>
-                    <li>Motor choice (Budget vs PRO): Starter A2212 1000 KV (slow 10" props) vs Pro 2207 1950-2400 KV (5" racing props); brushed coreless motors only work on tiny < 60g toys </li>
+                    <li>Motor choice (Budget vs PRO): Starter A2212 1000 KV (slow 10" props) vs Pro 2207 1950-2400 KV (5" racing props); brushed coreless motors only work on tiny &lt; 60g toys </li>
                 </ul>
             </li>
             <li>
@@ -102,7 +102,7 @@
                     </ul>
                     <canvas id="torqueCanvas" width="360" height="220"></canvas>
                     <div class="controls">
-                        <botton id="m0">FL:CW</botton>
+                        <button id="m0">FL:CW</button>
                         <button id="m1">
                             FR:CW
                         </button>
@@ -188,7 +188,7 @@
                                                 1500 mAh 100C 4S LiPo= 150A (racing ready) vs normal 2000mAh 2C 18650 = 4A (fine for an RC Car way too weak for a racing quad!).
                                             </li>
                                             <li>
-                                                Never drain a LiPo below 3.3V.cell ; always solder a 1000µF low-ESR capacitor on the XT60 pads to absorb ESC voltage spikes (45-55A 4 in 1 BLHeLi_32 / AM32 vs cheap 30A single ESCs).
+                                                Never drain a LiPo below 3.3V/cell ; always solder a 1000µF low-ESR capacitor on the XT60 pads to absorb ESC voltage spikes (45-55A 4 in 1 BLHeLi_32 / AM32 vs cheap 30A single ESCs).
                                             </li>
                                         </ul>
                                     </li>
@@ -314,9 +314,9 @@
                                     <label>
                                         Kp: <span id="kpVal">0.8</span>
                                     </label>
-                                    <input id="kpSlider" type="range" min="0" max="2" step="0.8" value="0.4"/>
+                                    <input id="kpSlider" type="range" min="0" max="2" step="0.1" value="0.8"/>
                                     <label>
-                                        Ki: <span id="kdVal">0.05</span></label>
+                                        Ki: <span id="kiVal">0.05</span></label>
                                     <input id="kiSlider" type="range" min="0" max="0.2" step="0.01" value="0.05"/>
                                     <label>
                                         Kd: <span id="kdVal">0.4</span>
