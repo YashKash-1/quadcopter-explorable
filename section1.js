@@ -62,7 +62,7 @@ function loop(){
         verdictEl.textContent = "Weight > Thrust - Falling!";
     }
 
-    hoverStatus.textContent = 'Thrust: ${thrust.toFixed(2)} N | Weight: ${weight.toFixed(2)} N | TWR: ${(MAX_THRUST_N / weight).toFixed(2)}:1';
+    hoverStatus.textContent = "Thrust: " + thrust.toFixed(2) + "N | Weight: " + weight.toFixed(2) + "N | TWR: " +(MAX_THRUST_N / weight).toFixed(2) + ":1";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -78,7 +78,7 @@ function loop(){
     ctx.fillRect(0, 280, 700, 20);
 
     drawArrow(320, drone.y, thrust * 7, "#10b981", true);
-    drawArrow(380, drone.y, weight * 7, #f43f5e" false);
+    drawArrow(380, drone.y, weight * 7, "#f43f5e", false);
 
     ctx.fillStyle = "#38bdf8";
     ctx.fillRect(320, drone.y -8, 60, 16);
