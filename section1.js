@@ -62,7 +62,7 @@ function loop(){
         verdictEl.textContent = "Weight > Thrust - Falling!";
     }
 
-    hoverStatus.textContent = "Thrust: " + thrust.toFixed(2) + "N | Weight: " + weight.toFixed(2) + "N | TWR: " +(MAX_THRUST_N / weight).toFixed(2) + ":1";
+    hoverStatus.textContent = "Thrust: " + thrust.toFixed(2) + "N | Weight: " + weight.toFixed(2) + "N | Max TWR: " +(MAX_THRUST_N / weight).toFixed(2) + ":1";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -88,9 +88,39 @@ function loop(){
     ctx.fillStyle = "#f59e0b";
     ctx.fillRect(320 - bladeW / 2, drone.y - 16, bladeW, 5);
 
-    requestAnimationFrame(loop);
     ctx.fillRect(380 - bladeW / 2, drone.y - 16, bladeW, 5);
+    requestAnimationFrame(loop);
 }
 updateLabels();
 loop();
 })();
+
+(()=>{
+    const canvas = document.getElementById("torqueCanvas");
+    const ctx = canvas.getContext("2d");
+    const btns =[
+        document.getElementById("m0"),
+        document.getElementById("m1"),
+        document.getElementById("m2"),
+        document.getElementById("m3")
+    ];
+    const labels = ["FL", "FR", "RL", "RR"];
+    const torqueVerdict = document.getElementById("torqueVerdict");
+    const rpmSlider = document.getElementById("rpmSlider");
+    const rpmVal = document.getElementById("rpmVal");
+    const linearBar = document.getElementById("linearBar");
+    const realBar = document.getElementById("realBar");
+    const rpmStatus = document.getElementById("rpmStatus");
+
+    const dirs = [1, 1, 1, 1];
+    let angle = 0;
+
+    for(let i = 0; i<4; i++){
+        btns[i].addEventListener("click", () =>{
+            dirs[i] = -dirs[i];
+            btns[i].textContext = labels[i] + (dirs[i])===1 ? ": CW": ": CCW");
+
+        });
+    }
+    updateRpm() (
+})
