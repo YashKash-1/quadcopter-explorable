@@ -1,8 +1,8 @@
 (() => {
-    const canvas = document.getElementById("HoverCanvas");
+    const canvas = document.getElementById("hoverCanvas");
     const ctx = canvas.getContext("2d");
 
-const throttleSlider = documents.getElementById("throttleSlider");
+const throttleSlider = document.getElementById("throttleSlider");
 const massSlider = document.getElementById("massSlider");
 const throttleVal = document.getElementById("throttleVal");
 const massVal = document.getElementById("massVal");
@@ -12,7 +12,7 @@ const verdictEl = document.getElementById("verdict");
 const hoverStatus = document.getElementById("hoverStatus");
 
 const drone = {y: 150, vy: 0};
-const Max_THRUST_N = 12;
+const MAX_THRUST_N = 12;
 let propSpin = 0;
 
 function updateLabels()
@@ -41,13 +41,13 @@ function loop(){
     const weight = massKg * 9.81;
     const thrust = (throttle/100)*MAX_THRUST_N;
     const netForce = thrust - weight;
-    const accle = netForce / massKg;
+    const accel = netForce / massKg;
 
     drone.vy=(drone.vy - accel * 0.06) *0.92;
     drone.y +=drone.vy;
 
     if(drone.y < 40) { drone.y = 40; drone.vy = 0;}
-    if(drone.y <265) {drone.y = 265; drone.vy = 0;}
+    if(drone.y >265) {drone.y = 265; drone.vy = 0;}
 
     thrustBar.style.width = Math.round(thrust * 24) + "px";
     weightBar.style.width = Math.round(weight * 24) + "px";
@@ -62,7 +62,7 @@ function loop(){
         verdictEl.textContent = "Weight > Thrust - Falling!";
     }
 
-    hoverStatus.textContent = 'Thrust: ${thrust.toFixed(2)} N | Weight: ${weight.toFixed(2)} N | TWR: ${MAX_THRUST_N / weight).toFixed(2)}:1'
+    hoverStatus.textContent = 'Thrust: ${thrust.toFixed(2)} N | Weight: ${weight.toFixed(2)} N | TWR: ${(MAX_THRUST_N / weight).toFixed(2)}:1';
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -75,10 +75,10 @@ function loop(){
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#a7f3d0";
-    ctx.filRect(0, 280, 700, 20);
+    ctx.fillRect(0, 280, 700, 20);
 
     drawArrow(320, drone.y, thrust * 7, "#10b981", true);
-    drawArrow(380, drone.y, weight * 7, #f43f5e, false);
+    drawArrow(380, drone.y, weight * 7, #f43f5e" false);
 
     ctx.fillStyle = "#38bdf8";
     ctx.fillRect(320, drone.y -8, 60, 16);
@@ -89,6 +89,7 @@ function loop(){
     ctx.fillRect(320 - bladeW / 2, drone.y - 16, bladeW, 5);
 
     requestAnimationFrame(loop);
+    ctx.fillRect(380 - bladeW / 2, drone.y - 16, bladeW, 5);
 }
 updateLabels();
 loop();
