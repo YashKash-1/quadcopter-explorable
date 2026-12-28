@@ -118,9 +118,9 @@ loop();
     for(let i = 0; i<4; i++){
         btns[i].addEventListener("click", () =>{
             dirs[i] = -dirs[i];
-            btns[i].textContext = labels[i] + (dirs[i])===1 ? ": CW": ": CCW");
+            btns[i].textContent = labels[i] + (dirs[i])===1 ? ": CW": ": CCW";)
 
         });
     }
-    updateRpm() (
-})
+    updateRpm{} (
+})();
