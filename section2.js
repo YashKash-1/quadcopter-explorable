@@ -56,8 +56,8 @@
         ctx.lineWidth = 8;
         ctx.beginPath();
         ctx.moveTo(-55, -55);
-        ctx.moveTo(-55, 55);
         ctx.lineTo(55, 55);
+        ctx.moveTo(-55, 55);
         ctx.lineTo(55, -55);
         ctx.stroke();
 
@@ -70,7 +70,6 @@
         }
         ctx.restore();
         requestAnimationFrame(loop);
-    
     }
     loop();
 })();
