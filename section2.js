@@ -21,9 +21,34 @@
     for(let i = 0; i<4; i++){
         btns[i].addEventListener("click", () =>{
             dirs[i] = -dirs[i];
-            btns[i].textContext = labels[i] + (dirs[i])===1 ? ": CW": ": CCW");
+            btns[i].textContext = labels[i] + (dirs[i]=== 1 ? ": CW": ": CCW");
 
         });
     }
-    updateRpm() (
+    function updateRpm(){
+        const rpm = Number(rpmSlider.value);
+        const realThrust = Number (rpm * rpm);
+        const rpmVal.textContent = rpm.toFixed(1)
+        const linearBar.style.width = Math.round(rpm*36) + "px"
+        const realBar.style.width = Math.round(realThrust * 36) + "px"
+        const rpmStatus.textContent 
+
+    }
+    rpmSlider.addEventListener("input", updateRpm);
+    updateRpm();
+
+    function loop(){
+        const netTorque = dirs[0] + dirs[1] + dirs[2] + dirs[3];
+        angle +=netTorque * 0.05;
+
+        if (Maths.abs(netTorque === 0)){
+            torqueVerdict.textContent = "Balanced Torque cancels out";
+        }
+        else {
+            torqueVerdict.textContent = "Spinning out of control! Net torque: " + netTorque;
+        }
+        requestAnimationFrame(loop);
+    
+    }
+    loop();
 })();
