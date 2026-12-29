@@ -11,7 +11,7 @@ One of my goals is to build and program my own quadcopter someday. But before ju
 
 That's why I created this interactive explorable. Instead of just explaining everything through paragraphs and diagrams, I wanted people to experience the concepts themselves.
 
-The project uses four interactive ice-cream boxes. Just hover over each box to open it and explore a different part of drone technology. You can adjust values, interact with motors, experiment with electronics and even challenge the flight controller with simulated wind.
+The project uses four interactive boxes. Just hover over each box to open it and explore a different part of drone technology. You can adjust values, interact with motors, experiment with electronics and even challenge the flight controller with simulated wind.
 
 My aim was to make learning about drone mechanics more visual, interactive and fun, especially for someone who is curious about how things work but doesn't necessarily have a technical background.
 
