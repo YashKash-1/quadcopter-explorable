@@ -33,7 +33,6 @@
             pcbVerdict.textContent = "Safe for 3.3V Flight Controller!"
         }
         pcbStatus.textContent = "Chip ADC Voltage: " + vadc.toFixed(2) + "V | Divider Current: " + currentMa.toFixed(2) + " mA";
-        vadc.toFixed(2)
 
     }
     vbatSlider.addEventListener("input", updatePcb);
