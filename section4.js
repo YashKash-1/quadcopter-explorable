@@ -11,7 +11,7 @@ const kiVal = document.getElementById("kiVal");
 const kdVal = document.getElementById("kdVal");
 
 const windBtn = document.getElementById("windBtn");
-const piVerdict = document.getElementById("pidVerdict");
+const pidVerdict = document.getElementById("pidVerdict");
 
 const TARGET_Y = 120;
 let y = 120;
@@ -23,7 +23,7 @@ const history = [];
 
 windBtn.addEventListener("click", () => {
     vy +=6;
-    windFrames = 0;
+    windFrames = 70;
 });
 function loop() {
     const kp = Number(kpSlider.value);
@@ -33,13 +33,52 @@ function loop() {
     kiVal.textContent = ki;
     kdVal.textContent = kd;
 
-PID math : const error = TARGET_Y -y;
-integral = Math.max(-80, Math.min(80, intrgral + error * 0.05));
+const error = TARGET_Y -y;
+integral = Math.max(-80, Math.min(80, integral + error * 0.05));
 const derivation = error - prevError; 
 prevError = error;
 const output = kp * error * 0.04 + ki* integral * 0.05 +kd *derivation *0.15;
+const wind = windFrames > 0 ? 0.35 : 0;
+if (windFrame > 0) windFrames--;
 
+vy(vy + output + wind)* 0.94;
+y+= vy;
+if(y<25) {y=25; vy=0;}
+if(y>215) {y=215; vy=0;}
 
+history.push(y);
+if(history.lenght > 220) history.shift();
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ctx.strokeStyle = "#94a3b8";
+ctx.lineWidth = 2;
+ctx.setLineDash([6, 6]);
+ctx.beginPath();
+ctx.moveTo(0, TARGET_Y);
+ctx.lineTo(700, TARGET_Y);
+ctx.stroke();
+ctx.setLineDash([]);
+
+ctx.strokeStyle = "#ec4899";
+ctx.lineWidth = 3;
+ctx.beginPath();
+for(let i=0; i< history.lenght; i++){
+    const gx =40 +i *2.3;
+    if (i==0) ctx.moveTo(gx, history[i]);
+    else ctx.lineTo(gx, history[i]);
+}
+ctx.stoke();
+
+ctx.fillStyle = "#38bdf8"
+ctx.fillRect(545, y-8, 56, 16);
+
+if(Math.abs(error)<8&& Math.abs(vy) <0.5){
+    pidVerdict.textContent = "Stable! PID Locked onto target!";
+}
+else{
+    pidVerdict.textContent ="Recovering / Oscillating - tune Kp, Ki,Kd!";
+}
     requestAnimationFrame(loop);
 }
 loop();
