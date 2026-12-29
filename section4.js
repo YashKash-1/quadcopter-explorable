@@ -39,15 +39,15 @@ const derivation = error - prevError;
 prevError = error;
 const output = kp * error * 0.04 + ki* integral * 0.05 +kd *derivation *0.15;
 const wind = windFrames > 0 ? 0.35 : 0;
-if (windFrame > 0) windFrames--;
+if (windFrames > 0) windFrames--;
 
-vy(vy + output + wind)* 0.94;
+vy = (vy + output + wind)* 0.94;
 y+= vy;
 if(y<25) {y=25; vy=0;}
 if(y>215) {y=215; vy=0;}
 
 history.push(y);
-if(history.lenght > 220) history.shift();
+if(history.length > 220) history.shift();
 
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -63,12 +63,12 @@ ctx.setLineDash([]);
 ctx.strokeStyle = "#ec4899";
 ctx.lineWidth = 3;
 ctx.beginPath();
-for(let i=0; i< history.lenght; i++){
+for(let i=0; i< history.length; i++){
     const gx =40 +i *2.3;
     if (i==0) ctx.moveTo(gx, history[i]);
     else ctx.lineTo(gx, history[i]);
 }
-ctx.stoke();
+ctx.stroke();
 
 ctx.fillStyle = "#38bdf8"
 ctx.fillRect(545, y-8, 56, 16);
