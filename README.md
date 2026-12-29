@@ -62,6 +62,14 @@ Built With
 
 No external libraries or image assets were used. Everything was built using basic web technologies.
 
+Images-->
+
+<h2>1st</h2>
+<img width="1870" height="971" alt="image" src="https://github.com/user-attachments/assets/cf379068-477d-459f-a034-700646411688" />
+<h2>2nd</h2>
+<img width="1736" height="941" alt="image" src="https://github.com/user-attachments/assets/363bec83-ac2d-435a-a41d-538481a69d7f" />
+
+
 How to Run Locally
 
 1. Clone the repository:
