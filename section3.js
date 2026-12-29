@@ -15,7 +15,24 @@
         const vbat = Number(vbatSlider.value);
         const r1 = Number(r1Slider.value);
         const r2 = Number(r2Slider.value);
+        vbatVal.textContent = vbat.toFixed(1);
+        r1Val.textContent = r1;
+        r2Val.textContent = r2;
 
+        const vadc = vbat * (r2 / (r1 + r2));
+        const currentMa = vbat / (r1 + r2);
+
+        vadcBar.style.width = Math.min(340, Math.round(vadc * 60)) + "px";
+
+        if(vadc >3.3){
+            vadcBar.className = "bar red";
+            pcbVerdict.textContent = "CHIP FRIED";
+        }
+        else{
+            vadcBar.className = "bar green";
+            pcbVerdict.textContent = "Safe for 3.3V Flight Controller!"
+        }
+        vadc.toFixed(2)
 
     }
     vbatSlider.addEventListener("input", updatePcb);
